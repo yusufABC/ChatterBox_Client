@@ -1,9 +1,11 @@
 import React from 'react';
 import Header from '../../Shared/Navbar/Header'
+import ReleventPost from '../../Components/Relevent post/ReleventPost';
 const Home = () => {
     return (
         <div>
-           <Header></Header>
+           <Header/>
+           <ReleventPost/>
         </div>
     );
 };

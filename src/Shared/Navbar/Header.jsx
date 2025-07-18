@@ -91,12 +91,10 @@ export default function Navbar() {
 
 
 
-              <NavLink to={'/addCourse'} className={({ isActive }) =>
+              <NavLink to={'/Announcements'} className={({ isActive }) =>
                 `flex items-center px-4 -mb-1 border-b-2 border-transparent rounded ${isActive ? 'text-blue-400' : 'text-black'}`
-              }>  Add Course</NavLink>
-              <NavLink to={'/myEnrollment'} className={({ isActive }) =>
-                `flex items-center px-4 -mb-1 border-b-2 border-transparent rounded ${isActive ? 'text-blue-400' : 'text-black'}`
-              }> <IoIosNotificationsOutline size={25} /></NavLink>
+              }>  Announcements</NavLink>
+ 
 
 
 

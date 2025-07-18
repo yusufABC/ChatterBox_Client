@@ -1,11 +1,12 @@
 import React from 'react';
-import Home from '../Pages/Home/Home';
+import { Outlet } from 'react-router';
+import Header from '../Shared/Navbar/Header'
 
 const MainLayout = () => {
     return (
         <div>
-            hello world
-            <Home></Home>
+            <Header/>
+           <Outlet/>
         </div>
     );
 };

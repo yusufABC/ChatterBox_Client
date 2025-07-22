@@ -88,6 +88,11 @@ const Sidebar = () => {
             label='Profile'
             address='/dashboard/MyProfile'
           />
+                   <MenuItem
+            icon={FcSettings}
+            label='Make Announcement'
+            address='/dashboard/makeAnnouncement'
+          />
               <AdminMenu />
             </nav>
           </div>

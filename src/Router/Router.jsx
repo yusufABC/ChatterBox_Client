@@ -11,6 +11,7 @@ import MyProfile from "../Pages/My porofile/MyProfile";
 import DashboardLayout from "../Layouts/DashboardLayout";
 import Statistics from "../Pages/Dashboard/Common/Statistics";
 import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
+import MakeAnnouncement from "../Pages/Dashboard/Admin/MakeAnnouncement";
 
 export const router= createBrowserRouter([
 {    
@@ -66,7 +67,15 @@ export const router= createBrowserRouter([
             <ManageUsers />
           </PrivateRoutes>
         ),
-    }
+    },
+        {
+        path: 'makeAnnouncement',
+        element: (
+          <PrivateRoutes>
+            <MakeAnnouncement/>
+          </PrivateRoutes>
+        ),
+    },
         ]
     }
 ])

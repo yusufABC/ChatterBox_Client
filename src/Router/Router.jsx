@@ -4,8 +4,12 @@ import Home from "../Pages/Home/Home";
 import Login from "../Pages/Login/Login";
 import SignUp from "../Pages/SignUp/SignUp";
 import ErrorPage from "../Pages/ErrorPage";
-import MakeAnnouncement from "../Pages/Make Announcements/Announcement";
 import Announcements from "../Pages/All Announcements/Announcements";
+import AddPost from "../Pages/Add post/AddPost";
+import PrivateRoutes from "../Routes/PrivateRoutes";
+import MyProfile from "../Pages/My porofile/MyProfile";
+import DashboardLayout from "../Layouts/DashboardLayout";
+import Statistics from "../Pages/Dashboard/Common/Statistics";
 
 export const router= createBrowserRouter([
 {    
@@ -20,10 +24,39 @@ export const router= createBrowserRouter([
        {
         path:'Announcements',
         Component:Announcements
-       }
+       },
+       {
+        path:'AddPost',
+        Component: AddPost
+       },
+       {
+        path:'MyProfile',
+
+     element:<PrivateRoutes>
+        <MyProfile></MyProfile>
+     </PrivateRoutes>
+      
+       },
  
     ]
     },
     {path:'login', Component:Login },
-    {path:'signup', Component:SignUp }
+    {path:'signup', Component:SignUp },
+
+    {
+        path:'/dashboard',
+        element:<PrivateRoutes>
+            <DashboardLayout/>
+        </PrivateRoutes>,
+        children:[
+            {
+        index: true,
+        element: (
+          <PrivateRoutes>
+         <Statistics></Statistics>
+          </PrivateRoutes>
+        ),
+            }
+        ]
+    }
 ])

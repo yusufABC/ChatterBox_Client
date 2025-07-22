@@ -10,6 +10,7 @@ import PrivateRoutes from "../Routes/PrivateRoutes";
 import MyProfile from "../Pages/My porofile/MyProfile";
 import DashboardLayout from "../Layouts/DashboardLayout";
 import Statistics from "../Pages/Dashboard/Common/Statistics";
+import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
 
 export const router= createBrowserRouter([
 {    
@@ -29,14 +30,7 @@ export const router= createBrowserRouter([
         path:'AddPost',
         Component: AddPost
        },
-       {
-        path:'MyProfile',
 
-     element:<PrivateRoutes>
-        <MyProfile></MyProfile>
-     </PrivateRoutes>
-      
-       },
  
     ]
     },
@@ -56,7 +50,23 @@ export const router= createBrowserRouter([
          <Statistics></Statistics>
           </PrivateRoutes>
         ),
-            }
+            },
+                   {
+        path:'MyProfile',
+
+     element:<PrivateRoutes>
+        <MyProfile></MyProfile>
+     </PrivateRoutes>
+      
+       },
+        {
+        path: 'manage-users',
+        element: (
+          <PrivateRoutes>
+            <ManageUsers />
+          </PrivateRoutes>
+        ),
+    }
         ]
     }
 ])

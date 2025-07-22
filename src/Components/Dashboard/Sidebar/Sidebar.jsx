@@ -70,15 +70,24 @@ const Sidebar = () => {
           {/* Nav Items */}
           <div className='flex flex-col justify-between flex-1 mt-6'>
             <nav>
-              {/*  Menu Items */}
-              {/* <CustomerMenu />
+              
+           {/* <CustomerMenu />
               <SellerMenu /> */}
+
+
 
               <MenuItem
                 icon={BsGraphUp}
                 label='Statistics'
                 address='/dashboard'
               />
+
+         
+                   <MenuItem
+            icon={FcSettings}
+            label='Profile'
+            address='/dashboard/MyProfile'
+          />
               <AdminMenu />
             </nav>
           </div>

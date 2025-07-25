@@ -4,6 +4,7 @@ import UseAuth from "../../Hooks/UseAuth";
 import { IoIosNotificationsOutline } from "react-icons/io";
 import { FaTachometerAlt, FaUser } from "react-icons/fa";
 import { FiLogOut } from "react-icons/fi";
+import AnnouncementIcon from "../../Pages/All Announcements/AnnouncementIcon";
 
 
 export default function Navbar() {
@@ -93,7 +94,7 @@ export default function Navbar() {
 
               <NavLink to={'/Announcements'} className={({ isActive }) =>
                 `flex items-center px-4 -mb-1 border-b-2 border-transparent rounded ${isActive ? 'text-blue-400' : 'text-black'}`
-              }>  Announcements</NavLink>
+              }> <p className="mr-2">Announcement</p><AnnouncementIcon/></NavLink>
  
 
 

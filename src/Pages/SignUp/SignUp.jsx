@@ -2,10 +2,12 @@ import { Link, useNavigate } from 'react-router'
 import { FcGoogle } from 'react-icons/fc'
 import { toast } from 'react-hot-toast'
 import { TbFidgetSpinner } from 'react-icons/tb'
+import useAxios from '../../Hooks/useAxios'
 import UseAuth from '../../Hooks/UseAuth'
-
+import { imageUpload, saveUserInDb } from '../../api/util'
 const SignUp = () => {
   const { createUser, updateUserProfile, signInWithGoogle, loading } = UseAuth()
+  const axiosInstance = useAxios()
   const navigate = useNavigate()
   // form submit handler
   const handleSubmit = async event => {
@@ -15,16 +17,34 @@ const SignUp = () => {
     const email = form.email.value
     const password = form.password.value
 
+    const image = form?.image?.files[0]
+
+    // image url response from imgbb 
+    const imageUrl = await imageUpload(image)
+
     try {
       //2. User Registration
       const result = await createUser(email, password)
 
+
+
       //3. Save username & profile photo
       await updateUserProfile(
-        name,
-        'https://lh3.googleusercontent.com/a/ACg8ocKUMU3XIX-JSUB80Gj_bYIWfYudpibgdwZE1xqmAGxHASgdvCZZ=s96-c'
+        name, imageUrl
       )
       console.log(result)
+
+      // update user in database 
+      const userData = {
+        name,
+        email,
+        image: imageUrl
+
+      }
+      //save user data in db
+      await saveUserInDb(userData)
+
+
 
       navigate('/')
       toast.success('Signup Successful')
@@ -38,8 +58,14 @@ const SignUp = () => {
   const handleGoogleSignIn = async () => {
     try {
       //User Registration using google
-      await signInWithGoogle()
+      const result = await signInWithGoogle()
+      const userData = {
+        name: result?.user?.displayName,
+        email: result?.user?.email,
+        image: result?.user?.photoURL
+      }
 
+      await saveUserInDb(userData)
       navigate('/')
       toast.success('Signup Successful')
     } catch (err) {

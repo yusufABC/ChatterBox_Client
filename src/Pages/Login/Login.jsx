@@ -2,8 +2,9 @@ import { Link, Navigate, useLocation, useNavigate } from 'react-router'
 import { FcGoogle } from 'react-icons/fc'
 import toast from 'react-hot-toast'
 import { TbFidgetSpinner } from 'react-icons/tb'
-import LoadingSpinner from '../../Shared/LoadingSpinner'
 import UseAuth from '../../Hooks/UseAuth'
+import { saveUserInDb } from '../../api/util'
+import LoadingSpinner from '../../Shared/LoadingSpinner'
 
 const Login = () => {
   const { signIn, signInWithGoogle, loading, user } = UseAuth()
@@ -21,8 +22,15 @@ const Login = () => {
 
     try {
       //User Login
-      await signIn(email, password)
+      const result = await signIn(email, password)
 
+      const userData = {
+        name: result?.user?.displayName,
+        email: result?.user?.email,
+        image: result?.user?.photoURL,
+      }
+      // update user
+      await saveUserInDb(userData)
       navigate(from, { replace: true })
       toast.success('Login Successful')
     } catch (err) {
@@ -35,7 +43,13 @@ const Login = () => {
   const handleGoogleSignIn = async () => {
     try {
       //User Registration using google
-      await signInWithGoogle()
+      const result = await signInWithGoogle()
+      const userData = {
+        name: result?.user?.displayName,
+        email: result?.user?.email,
+        image: result?.user?.photoURL,
+      }
+      await saveUserInDb(userData)
       navigate(from, { replace: true })
       toast.success('Login Successful')
     } catch (err) {

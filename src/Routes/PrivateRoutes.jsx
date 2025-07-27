@@ -1,15 +1,25 @@
-import React from 'react';
 import { Navigate } from 'react-router';
 import UseAuth from '../Hooks/UseAuth';
 
-const PrivateRoutes = ({children}) => {
-    const {user,loading}=UseAuth()
-    if(loading){
-        return <span className="loading loading-spinner loading-xl"></span>
+const PrivateRoute = ({children}) => {
+    const{user,loader}=UseAuth()
+    if(loader){
+        return <div className='mx-auto text-center mt-96'>
+           
+<span className="loading loading-ring loading-lg"></span>
+<span className="loading loading-ring loading-lg"></span>
+<span className="loading loading-ring loading-lg"></span>
+<span className="loading loading-ring loading-lg"></span>
+</div>
     }
-    if(!user){
-        return <Navigate to='/login'></Navigate>
+    if(!user || !user?.email){
+       return <Navigate to="/signup"></Navigate>
     }
-    return children
-}
-export default PrivateRoutes
+    return (
+        <div>
+            {children}
+        </div>
+    );
+};
+
+export default PrivateRoute;

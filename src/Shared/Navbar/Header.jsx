@@ -82,7 +82,7 @@ export default function Navbar() {
 
 
 
-              <NavLink to={'/allcourses'} className={({ isActive }) =>
+              <NavLink to={'/MemberShip'} className={({ isActive }) =>
                 `flex items-center px-4 -mb-1 border-b-2 border-transparent rounded ${isActive ? 'text-blue-400' : 'text-black'}`
               }>Membership</NavLink>
 

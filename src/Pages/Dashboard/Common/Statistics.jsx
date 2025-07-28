@@ -1,9 +1,8 @@
-import AdminStatistics from "../../../Components/Dashboard/Statistics/AdminStatistics"
-
+import AdminStatistics from '../../../components/Dashboard/Statistics/AdminStatistics'
 const Statistics = () => {
   return (
     <div>
-     <AdminStatistics/>
+      <AdminStatistics />
     </div>
   )
 }

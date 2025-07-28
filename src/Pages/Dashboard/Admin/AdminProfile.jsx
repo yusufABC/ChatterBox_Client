@@ -75,7 +75,7 @@ const AdminProfile = () => {
           <div className="mt-4 grid grid-cols-3 gap-4">
             <div className="stat p-3 bg-base-100 rounded">
               <div className="stat-title">Posts</div>
-              <div className="stat-value text-primary">{stats.totalPosts}</div>
+              <div className="stat-value text-primary">{stats?.totalPosts}</div>
             </div>
             <div className="stat p-3 bg-base-100 rounded">
               <div className="stat-title">Comments</div>

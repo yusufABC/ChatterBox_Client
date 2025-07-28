@@ -16,6 +16,8 @@ import MyPost from "../Pages/MyPost/MyPost";
 import CommentsPage from "../Pages/Comments page/CommentsPage";
 import AdminReportsPage from "../Pages/Dashboard/Admin/AdminReportPage";
 import AdminProfile from "../Pages/Dashboard/Admin/AdminProfile";
+import DashboardRedirect from "../Pages/Dashboard/Common/DashboardRedirect";
+import MemberShip from "../Pages/Membership/MemberShip";
 
 export const router= createBrowserRouter([
 {    
@@ -31,7 +33,15 @@ export const router= createBrowserRouter([
         path:'Announcements',
         Component:Announcements
        },
-  
+
+        {
+           path:'MemberShip',
+
+     element:<PrivateRoutes>
+        <MemberShip/>
+     </PrivateRoutes>
+      
+       },
 
  
     ]
@@ -49,7 +59,7 @@ export const router= createBrowserRouter([
         index: true,
         element: (
           <PrivateRoutes>
-         <Statistics></Statistics>
+       <DashboardRedirect/>
           </PrivateRoutes>
         ),
             },

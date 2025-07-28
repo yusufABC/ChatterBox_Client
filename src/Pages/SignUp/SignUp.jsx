@@ -1,13 +1,13 @@
+
 import { Link, useNavigate } from 'react-router'
 import { FcGoogle } from 'react-icons/fc'
 import { toast } from 'react-hot-toast'
 import { TbFidgetSpinner } from 'react-icons/tb'
-import useAxios from '../../Hooks/useAxios'
 import UseAuth from '../../Hooks/UseAuth'
 import { imageUpload, saveUserInDb } from '../../api/util'
+
 const SignUp = () => {
   const { createUser, updateUserProfile, signInWithGoogle, loading } = UseAuth()
-  const axiosInstance = useAxios()
   const navigate = useNavigate()
   // form submit handler
   const handleSubmit = async event => {
@@ -19,32 +19,24 @@ const SignUp = () => {
 
     const image = form?.image?.files[0]
 
-    // image url response from imgbb 
+    // image url response from imgbb
     const imageUrl = await imageUpload(image)
 
     try {
       //2. User Registration
       const result = await createUser(email, password)
 
-
-
       //3. Save username & profile photo
-      await updateUserProfile(
-        name, imageUrl
-      )
+      await updateUserProfile(name, imageUrl)
       console.log(result)
 
-      // update user in database 
       const userData = {
         name,
         email,
-        image: imageUrl
-
+        image: imageUrl,
       }
-      //save user data in db
+      // Save user data in db
       await saveUserInDb(userData)
-
-
 
       navigate('/')
       toast.success('Signup Successful')
@@ -62,9 +54,8 @@ const SignUp = () => {
       const userData = {
         name: result?.user?.displayName,
         email: result?.user?.email,
-        image: result?.user?.photoURL
+        image: result?.user?.photoURL,
       }
-
       await saveUserInDb(userData)
       navigate('/')
       toast.success('Signup Successful')
@@ -96,7 +87,7 @@ const SignUp = () => {
                 name='name'
                 id='name'
                 placeholder='Enter Your Name Here'
-                className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-lime-500 bg-gray-200 text-gray-900'
+                className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-blue-300 bg-gray-200 text-gray-900'
                 data-temp-mail-org='0'
               />
             </div>
@@ -122,7 +113,7 @@ const SignUp = () => {
                 id='email'
                 required
                 placeholder='Enter Your Email Here'
-                className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-lime-500 bg-gray-200 text-gray-900'
+                className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-blue-300 bg-gray-200 text-gray-900'
                 data-temp-mail-org='0'
               />
             </div>
@@ -139,7 +130,7 @@ const SignUp = () => {
                 id='password'
                 required
                 placeholder='*******'
-                className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-lime-500 bg-gray-200 text-gray-900'
+                className='w-full px-3 py-2 border rounded-md border-gray-300 focus:outline-blue-300 bg-gray-200 text-gray-900'
               />
             </div>
           </div>
@@ -147,7 +138,7 @@ const SignUp = () => {
           <div>
             <button
               type='submit'
-              className='bg-lime-500 w-full rounded-md py-3 text-white'
+              className='bg-blue-500 w-full rounded-md py-3 text-white'
             >
               {loading ? (
                 <TbFidgetSpinner className='animate-spin m-auto' />

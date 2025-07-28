@@ -29,8 +29,7 @@ const AddPost = () => {
       authorImage: '',
       authorName: '',
       authorEmail: '',
-      upVote: 0,
-      downVote: 0,
+    
     },
   });
 
@@ -135,21 +134,7 @@ const AddPost = () => {
           />
         </div>
 
-        {/* Upvote & Downvote */}
-        <div className="grid grid-cols-2 gap-4">
-          <input
-            type="number"
-            {...register('upVote')}
-            className="input input-bordered w-full"
-            readOnly
-          />
-          <input
-            type="number"
-            {...register('downVote')}
-            className="input input-bordered w-full"
-            readOnly
-          />
-        </div>
+        
 
         {/* Submit */}
         <button type="submit" className="btn btn-primary w-full">

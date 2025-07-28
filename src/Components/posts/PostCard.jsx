@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { FaArrowUp, FaArrowDown, FaCommentDots } from 'react-icons/fa';
+
 import UseAuth from '../../Hooks/UseAuth';
 import CommentSection from './CommentSection';
 import { useVote } from '../../Hooks/useVote';
 import ShareButton from '../../Shared/Button/ShareButton';
 import ShareModal from '../../Shared/Button/ShareModal';
-
+import { PiArrowFatUp,PiArrowFatDown  } from "react-icons/pi";
 const PostCard = ({ post }) => {
   const [openShare, setOpenShare] = useState(false);
   const { mutate: vote } = useVote();
@@ -16,17 +16,19 @@ const PostCard = ({ post }) => {
       {/* Votes */}
       <div className="flex flex-col items-center gap-1 text-gray-500">
         <button
-          className="hover:text-primary"
-          onClick={() => vote({ postId: post._id, type: 'up' })}
+          className="hover:text-blue-500"
+onClick={() => vote({ postId: post._id, type: 'up', userEmail: user?.email })}
+
         >
-          <FaArrowUp />
+          <PiArrowFatUp size={25}  />
         </button>
         <span className="text-sm font-semibold">{post.upVote || 0}</span>
         <button
           className="hover:text-error"
-          onClick={() => vote({ postId: post._id, type: 'up' })}
+         onClick={() => vote({ postId: post._id, type: 'down', userEmail: user?.email })}
+
         >
-          <FaArrowDown />
+         <PiArrowFatDown size={25}  />
         </button>
       </div>
 
@@ -56,20 +58,20 @@ const PostCard = ({ post }) => {
           </div>
         )}
 
-   <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
-        <button onClick={() => setOpenShare(true)} className="hover:underline">Share</button>
-        <button className="hover:underline">Save</button>
+        <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
+          <button onClick={() => setOpenShare(true)} className="hover:underline">Share</button>
+          <button className="hover:underline">Save</button>
 
 
-      </div>
+        </div>
 
-            {openShare && (
-        <ShareModal
-          postId={post._id}
-          postTitle={post.postTitle}
-          onClose={() => setOpenShare(false)}
-        />
-      )}
+        {openShare && (
+          <ShareModal
+            postId={post._id}
+            postTitle={post.postTitle}
+            onClose={() => setOpenShare(false)}
+          />
+        )}
 
         {/* Comments */}
         <CommentSection postId={post._id} user={user} />

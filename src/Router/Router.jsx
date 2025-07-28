@@ -12,6 +12,10 @@ import DashboardLayout from "../Layouts/DashboardLayout";
 import Statistics from "../Pages/Dashboard/Common/Statistics";
 import ManageUsers from "../Pages/Dashboard/Admin/ManageUsers";
 import MakeAnnouncement from "../Pages/Dashboard/Admin/MakeAnnouncement";
+import MyPost from "../Pages/MyPost/MyPost";
+import CommentsPage from "../Pages/Comments page/CommentsPage";
+import AdminReportsPage from "../Pages/Dashboard/Admin/AdminReportPage";
+import AdminProfile from "../Pages/Dashboard/Admin/AdminProfile";
 
 export const router= createBrowserRouter([
 {    
@@ -78,6 +82,38 @@ export const router= createBrowserRouter([
        element:(
         <PrivateRoutes>
           <AddPost/>
+        </PrivateRoutes>
+       )
+       },
+         {
+        path:'MyPost',
+       element:(
+        <PrivateRoutes>
+          <MyPost/>
+        </PrivateRoutes>
+       )
+       },
+         {
+        path:'MyPost/CommentsPage/:postId',
+       element:(
+        <PrivateRoutes>
+          <CommentsPage/>
+        </PrivateRoutes>
+       )
+       },
+         {
+        path:'AdminReport',
+       element:(
+        <PrivateRoutes>
+          <AdminReportsPage/>
+        </PrivateRoutes>
+       )
+       },
+         {
+        path:'AdminProfile',
+       element:(
+        <PrivateRoutes>
+          <AdminProfile/>
         </PrivateRoutes>
        )
        },

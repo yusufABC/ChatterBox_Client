@@ -106,10 +106,7 @@ export default function Navbar() {
               {
                 user ?
 
-                  <li className="flex">
-                    <button className='flex items-center px-4 -mb-1 border-b-2 border-transparent rounded' onClick={handleSignOut}
-                    >Sign Out</button>
-                  </li>
+                 ''
                   :
                   <>
 

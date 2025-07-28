@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaArrowUp, FaArrowDown, FaCommentDots } from 'react-icons/fa';
 import UseAuth from '../../Hooks/UseAuth';
 import CommentSection from './CommentSection';
 import { useVote } from '../../Hooks/useVote';
+import ShareButton from '../../Shared/Button/ShareButton';
+import ShareModal from '../../Shared/Button/ShareModal';
 
 const PostCard = ({ post }) => {
+  const [openShare, setOpenShare] = useState(false);
   const { mutate: vote } = useVote();
   const { user } = UseAuth();
 
@@ -35,11 +38,11 @@ const PostCard = ({ post }) => {
             alt={post.authorName || 'Author'}
             className="w-6 h-6 rounded-full"
           />
-        <span className="text-gray-700 font-medium">
-          {post.authorName || 'Unknown'}
-        </span>
-        <span>• {new Date(post.creation_date).toLocaleString()}</span>
-      </div>
+          <span className="text-gray-700 font-medium">
+            {post.authorName || 'Unknown'}
+          </span>
+          <span>• {new Date(post.creation_date).toLocaleString()}</span>
+        </div>
 
         <h3 className="font-semibold text-base text-gray-900 mb-1">
           {post.postTitle}
@@ -53,14 +56,20 @@ const PostCard = ({ post }) => {
           </div>
         )}
 
-        <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
-          <div className="flex items-center gap-1">
-            <FaCommentDots />
-            <span>{post.commentCount || 0} comments</span>
-          </div>
-          <button className="hover:underline">Share</button>
-          <button className="hover:underline">Save</button>
-        </div>
+   <div className="flex items-center gap-4 text-sm text-gray-500 mt-1">
+        <button onClick={() => setOpenShare(true)} className="hover:underline">Share</button>
+        <button className="hover:underline">Save</button>
+
+
+      </div>
+
+            {openShare && (
+        <ShareModal
+          postId={post._id}
+          postTitle={post.postTitle}
+          onClose={() => setOpenShare(false)}
+        />
+      )}
 
         {/* Comments */}
         <CommentSection postId={post._id} user={user} />

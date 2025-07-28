@@ -22,7 +22,7 @@ const UserMenu = () => {
                       <MenuItem
             icon={FcSettings}
             label='My Post'
-            address='/dashboard/MyProfile'
+            address='/dashboard/MyPost'
           />
     </>
   )

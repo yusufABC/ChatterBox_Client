@@ -83,17 +83,13 @@ console.log(role,isRoleLoading)
 
 
 
-              <MenuItem
-                icon={BsGraphUp}
-                label='Statistics'
-                address='/dashboard'
-              />
+         
 
+             {role === 'admin' &&  <AdminMenu />}
          
             {role=== 'user' && <UserMenu/> }
          
         
-             {role === 'admin' &&  <AdminMenu />}
             </nav>
           </div>
         </div>

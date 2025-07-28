@@ -3,6 +3,7 @@ import { useForm, Controller } from 'react-hook-form';
 import Select from 'react-select';
 import UseAuth from '../../Hooks/UseAuth';
 import useAxiosSecure from '../../Hooks/useAxiosSecure';
+import Swal from 'sweetalert2';
 
 const tagOptions = [
   { value: 'javascript', label: 'JavaScript' },
@@ -53,11 +54,17 @@ const AddPost = () => {
 
   try {
     const res = await axiosSecure.post('/posts', formData);
-    
-    if (res.data.insertedId) {
-      console.log('Post added:', res.data);
-    
-    }
+
+      if (res.data.insertedId) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Post Added!',
+          text: 'Your post has been successfully added.',
+          confirmButtonColor: '#3085d6',
+        });
+
+         // ✅ Reset the form after success
+      }
   } catch (err) {
     console.error('Failed to submit post:', err);
   }

@@ -27,10 +27,7 @@ export const router= createBrowserRouter([
         path:'Announcements',
         Component:Announcements
        },
-       {
-        path:'AddPost',
-        Component: AddPost
-       },
+  
 
  
     ]
@@ -76,6 +73,14 @@ export const router= createBrowserRouter([
           </PrivateRoutes>
         ),
     },
+         {
+        path:'AddPost',
+       element:(
+        <PrivateRoutes>
+          <AddPost/>
+        </PrivateRoutes>
+       )
+       },
         ]
     }
 ])

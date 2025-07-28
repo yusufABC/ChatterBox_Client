@@ -4,7 +4,7 @@ import { FcSettings } from 'react-icons/fc'
 import { AiOutlineBars } from 'react-icons/ai'
 import { BsGraphUp } from 'react-icons/bs'
 import MenuItem from './Menu/MenuItem'
-
+import { TfiAnnouncement } from "react-icons/tfi";
 
 import AdminMenu from './Menu/AdminMenu'
 import { Link } from 'react-router'
@@ -12,14 +12,21 @@ import { Link } from 'react-router'
 // import CustomerMenu from './Menu/CustomerMenu'
 // import logo from '../../../assets/images/logo-flat.png'
 import UseAuth from '../../../Hooks/UseAuth'
+import useRole from '../../../Hooks/useRole'
+import LoadingSpinner from '../../../Shared/LoadingSpinner'
+import { FaRegAddressCard } from 'react-icons/fa'
+import UserMenu from './Menu/userMenu'
 const Sidebar = () => {
   const { logOut } = UseAuth()
   const [isActive, setActive] = useState(false)
-
+const [role,isRoleLoading]=useRole()
+console.log(role,isRoleLoading)
   // Sidebar Responsive Handler
   const handleToggle = () => {
     setActive(!isActive)
   }
+
+  if(isRoleLoading) return <LoadingSpinner/>
   return (
     <>
       {/* Small Screen Navbar */}
@@ -83,17 +90,10 @@ const Sidebar = () => {
               />
 
          
-                   <MenuItem
-            icon={FcSettings}
-            label='Profile'
-            address='/dashboard/MyProfile'
-          />
-                   <MenuItem
-            icon={FcSettings}
-            label='Make Announcement'
-            address='/dashboard/makeAnnouncement'
-          />
-              <AdminMenu />
+            {role=== 'user' && <UserMenu/> }
+         
+        
+             {role === 'admin' &&  <AdminMenu />}
             </nav>
           </div>
         </div>

@@ -12,7 +12,8 @@ const PostCard = ({ post }) => {
   const { user } = UseAuth();
 
   return (
-    <div className="flex bg-base-200 rounded-lg shadow-md p-4 gap-4 w-full">
+   <div className="flex flex-col sm:flex-row bg-base-100 rounded-2xl shadow-lg p-6 gap-6 w-full max-w-4xl mx-auto">
+
       {/* Votes */}
       <div className="flex flex-col items-center gap-1 text-gray-500">
         <button

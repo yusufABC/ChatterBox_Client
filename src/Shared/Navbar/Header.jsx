@@ -5,7 +5,7 @@ import { IoIosNotificationsOutline } from "react-icons/io";
 import { FaTachometerAlt, FaUser } from "react-icons/fa";
 import { FiLogOut } from "react-icons/fi";
 import AnnouncementIcon from "../../Pages/All Announcements/AnnouncementIcon";
-
+import logo from '../../assets/logo.png'
 
 export default function Navbar() {
 
@@ -19,9 +19,11 @@ export default function Navbar() {
           <div className="flex items-center justify-between">
             <a href="#">
               <img
-                className="w-auto h-15 "
-                src='logo.png'
-                alt="Logo"
+                className='p-4'
+                src={logo}
+                alt='logo'
+                width='100'
+                height='100'
               />
             </a>
 
@@ -94,8 +96,8 @@ export default function Navbar() {
 
               <NavLink to={'/Announcements'} className={({ isActive }) =>
                 `flex items-center px-4 -mb-1 border-b-2 border-transparent rounded ${isActive ? 'text-blue-400' : 'text-black'}`
-              }> <p className="mr-2">Announcement</p><AnnouncementIcon/></NavLink>
- 
+              }> <p className="mr-2">Announcement</p><AnnouncementIcon /></NavLink>
+
 
 
 
@@ -106,7 +108,7 @@ export default function Navbar() {
               {
                 user ?
 
-                 ''
+                  ''
                   :
                   <>
 
@@ -119,66 +121,66 @@ export default function Navbar() {
 
                   </>
               }
-  <div className="relative group">
-      <div className="relative inline-block text-left">
-        {/* Profile Icon/Button */}
-        <div
-          tabIndex={0}
-          role="button"
-          className="btn btn-ghost btn-circle avatar"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <div className="w-10 rounded-full">
-            <img
-              alt="User Avatar"
-              src={
-                user?.photoURL ||
-                "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-              }
-              className="w-10 h-10 rounded-full"
-            />
-          </div>
-        </div>
+              <div className="relative group">
+                <div className="relative inline-block text-left">
+                  {/* Profile Icon/Button */}
+                  <div
+                    tabIndex={0}
+                    role="button"
+                    className="btn btn-ghost btn-circle avatar"
+                    onClick={() => setIsOpen(!isOpen)}
+                  >
+                    <div className="w-10 rounded-full">
+                      <img
+                        alt="User Avatar"
+                        src={
+                          user?.photoURL ||
+                          "https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
+                        }
+                        className="w-10 h-10 rounded-full"
+                      />
+                    </div>
+                  </div>
 
-        {/* Dropdown Content */}
-   {isOpen && (
-        <div className="absolute text-2xl right-0 mt-2 w-56 bg-base-200 rounded-lg shadow-xl z-50 transition-all duration-200 py-2">
-          {/* User Name */}
-          <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-300">
-            <FaUser className="text-gray-500" />
-            <p className="text-sm font-medium text-gray-800">
-              {user?.displayName || 'Unknown'}
-            </p>
-          </div>
+                  {/* Dropdown Content */}
+                  {isOpen && (
+                    <div className="absolute text-2xl right-0 mt-2 w-56 bg-base-200 rounded-lg shadow-xl z-50 transition-all duration-200 py-2">
+                      {/* User Name */}
+                      <div className="flex items-center gap-2 px-4 py-3 border-b border-gray-300">
+                        <FaUser className="text-gray-500" />
+                        <p className="text-sm font-medium text-gray-800">
+                          {user?.displayName || 'Unknown'}
+                        </p>
+                      </div>
 
-          {/* Dashboard Link */}
-          <Link
-            to="/dashboard"
-            className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 hover:bg-base-300 transition"
-          >
-            <FaTachometerAlt className="text-gray-500" />
-            Dashboard
-          </Link>
-          <Link
-            to="/MyProfile"
-            className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 hover:bg-base-300 transition"
-          >
-            <FaTachometerAlt className="text-gray-500" />
-            My Profile
-          </Link>
+                      {/* Dashboard Link */}
+                      <Link
+                        to="/dashboard"
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 hover:bg-base-300 transition"
+                      >
+                        <FaTachometerAlt className="text-gray-500" />
+                        Dashboard
+                      </Link>
+                      <Link
+                        to="/MyProfile"
+                        className="flex items-center gap-2 px-4 py-2 text-sm text-gray-800 hover:bg-base-300 transition"
+                      >
+                        <FaTachometerAlt className="text-gray-500" />
+                        My Profile
+                      </Link>
 
-          {/* Logout Button */}
-          <button
-            onClick={handleSignOut}
-            className="flex items-center gap-2 w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-base-300 transition"
-          >
-            <FiLogOut className="text-red-500" />
-            Logout
-          </button>
-        </div>
-      )}
-      </div>
-    </div>
+                      {/* Logout Button */}
+                      <button
+                        onClick={handleSignOut}
+                        className="flex items-center gap-2 w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-base-300 transition"
+                      >
+                        <FiLogOut className="text-red-500" />
+                        Logout
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
             </div>
           </div>
         </div>

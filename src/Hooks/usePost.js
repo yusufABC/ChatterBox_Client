@@ -1,15 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import useAxiosSecure from '../Hooks/useAxiosSecure';
+import useAxios from './useAxios';
 
-export const usePosts = (sortByPopularity = false) => {
-  const axiosSecure = useAxiosSecure();
+export const usePosts = (sortByPopularity, searchTag) => {
+  const axios = useAxios();
 
   return useQuery({
-    queryKey: ['posts', { popular: sortByPopularity }],
+    queryKey: ['posts', sortByPopularity, searchTag],
     queryFn: async () => {
-      const url = sortByPopularity ? '/posts/popular' : '/posts/with-meta';
-      const { data } = await axiosSecure.get(url);
-      return data;
+      const res = await axios.get('/posts/search', {
+        params: {
+          tag: searchTag || '',
+          sort: sortByPopularity ? 'popularity' : 'recent',
+        },
+      });
+      return res.data;
     },
   });
 };

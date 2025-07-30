@@ -10,7 +10,7 @@ import AdminMenu from './Menu/AdminMenu'
 import { Link } from 'react-router'
 // import SellerMenu from './Menu/SellerMenu'
 // import CustomerMenu from './Menu/CustomerMenu'
-// import logo from '../../../assets/images/logo-flat.png'
+import logo from '../../../assets/logo.png'
 import UseAuth from '../../../Hooks/UseAuth'
 import useRole from '../../../Hooks/useRole'
 import LoadingSpinner from '../../../Shared/LoadingSpinner'
@@ -36,7 +36,7 @@ console.log(role,isRoleLoading)
             <Link to='/'>
               <img
                 // className='hidden md:block'
-                src='https://i.ibb.co/4ZXzmq5/logo.png'
+                src={logo}
                 alt='logo'
                 width='100'
                 height='100'
@@ -61,11 +61,11 @@ console.log(role,isRoleLoading)
       >
         <div>
           <div>
-            <div className='w-full hidden md:flex px-4 py-2 shadow-lg rounded-lg justify-center items-center bg-lime-100 mx-auto'>
+            <div className='w-full hidden md:flex px-4 py-2 shadow-lg rounded-lg justify-center items-center  mx-auto'>
               <Link to='/'>
                 <img
                   // className='hidden md:block'
-                  // src={logo}
+                  src={logo}
                   alt='logo'
                   width='100'
                   height='100'

@@ -42,6 +42,14 @@ export const router= createBrowserRouter([
      </PrivateRoutes>
       
        },
+                          {
+        path:'MyProfile',
+
+     element:<PrivateRoutes>
+        <MyProfile></MyProfile>
+     </PrivateRoutes>
+      
+       },
 
  
     ]

@@ -48,75 +48,84 @@ const AddPost = () => {
       setValue('authorName', user.displayName || '');
       setValue('authorEmail', user.email || '');
 
-      fetchLimitInfo(user.email);
+      const fetchLimitInfo = async () => {
+        try {
+          setLoading(true);
+          const res = await axiosSecure.get(`/users/${user.email}`);
+          const data = res.data;
+
+          const userLimit = data.limit ?? Infinity; // Platinum = Infinity
+          const postsUsed = data.used ?? 0;
+
+          setMembership(data.membership || "normal");
+          setLimit(userLimit);
+          setUsed(postsUsed);
+          setLimitReached(postsUsed >= userLimit);
+        } catch (err) {
+          console.error("Failed to fetch limit info:", err);
+        } finally {
+          setLoading(false);
+        }
+      };
+
+      fetchLimitInfo();
     }
-  }, [user, setValue]);
+  }, [user, setValue, axiosSecure]);
 
-  const fetchLimitInfo = async (email) => {
-    try {
-      setLoading(true);
-      const res = await axiosSecure.get(`/users/${email}`);
-      const data = res.data;
-
-      setMembership(data.membership || "normal");
-      setLimit(data.limit || 0);
-      setUsed(data.used || 0);
-      setLimitReached(data.used >= data.limit);
-    } catch (err) {
-      console.error("Failed to fetch limit info:", err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-const onSubmit = async (data) => {
-  if (limitReached) {
-    Swal.fire({
-      icon: 'warning',
-      title: 'Post Limit Reached',
-      text: `Your ${membership} membership allows only ${limit} posts. Upgrade to add more.`,
-    });
-    return;
-  }
-
-  const formData = {
-    ...data,
-    creation_date: new Date().toISOString(),
-  };
-
-  try {
-    const res = await axiosSecure.post('/posts', formData);
-
-    if (res.data.insertedId) {
+  const onSubmit = async (data) => {
+    if (limitReached) {
       Swal.fire({
-        icon: 'success',
-        title: 'Post Added!',
-        text: 'Your post has been successfully added.',
-        confirmButtonColor: '#3085d6',
+        icon: 'warning',
+        title: 'Post Limit Reached',
+        text: `Your ${membership} membership allows only ${limit} posts. Upgrade to add more.`,
       });
-
-      // ✅ Only reset the post-related fields, keep author info
-      reset({
-        postTitle: '',
-        postDescription: '',
-        tag: null,
-        authorImage: data.authorImage,
-        authorName: data.authorName,
-        authorEmail: data.authorEmail,
-      });
-
-      fetchLimitInfo(user.email); // refresh post count
+      return;
     }
-  } catch (err) {
-    console.error('Failed to submit post:', err);
-    Swal.fire({
-      icon: 'error',
-      title: 'Error',
-      text: 'Failed to submit post. Please try again.',
-    });
-  }
-};
 
+    const formData = {
+      ...data,
+      creation_date: new Date().toISOString(),
+    };
+
+    try {
+      const res = await axiosSecure.post('/posts', formData);
+
+      if (res.data.insertedId) {
+        Swal.fire({
+          icon: 'success',
+          title: 'Post Added!',
+          text: 'Your post has been successfully added.',
+          confirmButtonColor: '#3085d6',
+        });
+
+        // Reset only post fields, keep author info
+        reset({
+          postTitle: '',
+          postDescription: '',
+          tag: null,
+          authorImage: data.authorImage,
+          authorName: data.authorName,
+          authorEmail: data.authorEmail,
+        });
+
+        // Refresh usage count
+        const limitRes = await axiosSecure.get(`/users/${user.email}`);
+        const updatedData = limitRes.data;
+        const userLimit = updatedData.limit ?? Infinity;
+        const postsUsed = updatedData.used ?? 0;
+        setUsed(postsUsed);
+        setLimit(userLimit);
+        setLimitReached(postsUsed >= userLimit);
+      }
+    } catch (err) {
+      console.error('Failed to submit post:', err);
+      Swal.fire({
+        icon: 'error',
+        title: 'Error',
+        text: 'Failed to submit post. Please try again.',
+      });
+    }
+  };
 
   if (loading) {
     return <p className="text-center">Checking your post limit...</p>;
@@ -134,7 +143,7 @@ const onSubmit = async (data) => {
       {limitReached ? (
         <div className="text-center">
           <p className="text-red-500 font-semibold mb-4">
-            You’ve reached your post limit ({limit}).
+            You’ve reached your post limit ({limit === Infinity ? "∞" : limit}).
           </p>
           <button className="btn btn-warning">
             Upgrade Membership

@@ -36,8 +36,8 @@ const ReleventPost = ({ posts = [] }) => {
         <p className="text-center text-red-500 my-8">No posts found for your search.</p>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 justify-center ">
-   <div className="my-8">
+      <div className="grid grid-cols-1  md:grid-cols-3 gap-6 justify-center ">
+   <div className="my-8 col-span-2">
       <ReleventPostsList/>
     </div>
 

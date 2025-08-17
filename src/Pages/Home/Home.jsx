@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import ReleventPost from '../../Components/Relevent post/ReleventPost'
 import { FaSearch } from 'react-icons/fa'
+import BrowseByTag from '../../Components/Browse by tags/BrowseByTag'
 
 const Home = () => {
   const [searchTerm, setSearchTerm] = useState('')
@@ -22,8 +23,8 @@ const Home = () => {
   return (
     <div>
       {/* Banner with Search Bar */}
-      <div className="relative bg-gradient-to-r from-purple-600 via-pink-500 to-red-500 py-20 px-4 text-center text-white">
-        <div className="max-w-2xl mx-auto">
+      <div className="relative bg-gradient-to-b from-red-600 lg:min-h-[70vh]  to-red-50 py-20 px-4 text-center text-white">
+        <div className="max-w-2xl mt-10 mx-auto">
           <h1 className="text-4xl font-bold mb-4">Welcome to ChatterBoard</h1>
           <p className="text-lg mb-8">
             Search discussions by tag and explore relevant posts!
@@ -42,13 +43,15 @@ const Home = () => {
             />
             <button
               type="submit"
-              className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-r-full transition-all"
+              className="bg-red-600 hover:bg-red-700 text-white px-6 py-4 rounded-r-full transition-all"
             >
               <FaSearch />
             </button>
           </form>
         </div>
       </div>
+
+      <BrowseByTag/>
 
       {/* Display Results or Default Posts */}
       <div className="max-w-6xl mx-auto px-4 mt-10">

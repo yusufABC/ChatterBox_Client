@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
-import { FaBullhorn } from "react-icons/fa";
-
+import { IoIosNotificationsOutline } from "react-icons/io";
 const AnnouncementIcon = () => {
   const axiosSecure = useAxiosSecure();
 
@@ -17,7 +16,7 @@ const AnnouncementIcon = () => {
 
   return (
     <div className="relative cursor-pointer">
-      <FaBullhorn className="text-2xl text-primary" />
+      <IoIosNotificationsOutline  className="text-2xl text-accent" />
       <span className="badge badge-error badge-sm absolute -top-2 -right-2">
         {announcements.length}
       </span>

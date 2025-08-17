@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useQuery } from '@tanstack/react-query'
 import useAxiosSecure from "../../Hooks/useAxiosSecure";
+import { IoIosNotificationsOutline } from "react-icons/io";
 // Static dummy announcements (you'll replace with backend data later)
 // const announcements = [
 //   {
@@ -47,8 +48,8 @@ const Announcements = () => {
   const openModal=(announcement)=>setSelectedAnnouncement(announcement)
   const closeModal=()=>setSelectedAnnouncement(null)
   return (
-    <div className="max-w-5xl mx-auto mt-10 px-4">
-      <h1 className="text-3xl font-bold mb-6">📢 Announcements</h1>
+    <div className="max-w-5xl mx-auto mt-10 px-4 bg-gray-50 rounded-2xl p-5">
+      <h1 className="text-3xl font-bold mb-6 flex items-center gap-3"><IoIosNotificationsOutline color="#f52100" /> Announcements</h1>
 
       {announcements?.length === 0 ? (
         <p className="text-center text-gray-500">No announcements yet.</p>

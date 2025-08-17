@@ -1,54 +1,110 @@
-import React from 'react'
-import { FaCrown } from 'react-icons/fa'
+import React from "react";
+import { FaCrown, FaStar, FaGem } from "react-icons/fa";
 
-const MemberShip = () => {
+const membershipPlans = [
+  {
+    name: "Basic",
+    price: "Free",
+    badge: <FaStar className="text-gray-400" />,
+    features: [
+      "Post up to 5 times",
+      "Standard profile",
+      "Access to normal content",
+    ],
+    buttonText: "Current Plan",
+    buttonDisabled: true,
+    bgColor: "bg-gray-50",
+    borderColor: "border-gray-200",
+    accentColor: "text-gray-600",
+  },
+  {
+    name: "Gold",
+    price: "৳500 / $5",
+    badge: <FaCrown className="text-yellow-500" />,
+    features: [
+      "Post up to 10 times",
+      "Verified Gold Badge",
+      "Access to exclusive content",
+      "Priority support",
+    ],
+    buttonText: "Upgrade to Gold",
+    buttonDisabled: false,
+    bgColor: "bg-yellow-50",
+    borderColor: "border-yellow-200",
+    accentColor: "text-yellow-700",
+  },
+  {
+    name: "Platinum",
+    price: "৳1000 / $10",
+    badge: <FaGem className="text-purple-500" />,
+    features: [
+      "Unlimited posts",
+      "Verified Platinum Badge",
+      "Early access to features",
+      "Priority support & premium perks",
+    ],
+    buttonText: "Upgrade to Platinum",
+    buttonDisabled: false,
+    bgColor: "bg-purple-50",
+    borderColor: "border-purple-200",
+    accentColor: "text-purple-700",
+  },
+];
+
+const MembershipCards = () => {
   return (
-    <div className="max-w-xl mx-auto mt-16 p-8 bg-white shadow-2xl rounded-3xl border border-gray-100">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <h1 className="text-3xl font-bold text-gray-800">Upgrade to Gold Membership</h1>
-        <div className="flex items-center gap-2 bg-gradient-to-r from-yellow-400 to-yellow-600 text-white px-4 py-1 rounded-full text-sm font-medium shadow-md">
-          <FaCrown className="text-white" />
-          Gold Badge
-        </div>
+    <div className="min-h-screen bg-gray-100 flex items-center justify-center py-12 px-4">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+        {membershipPlans.map((plan) => (
+          <div
+            key={plan.name}
+            className={`relative p-8 rounded-2xl shadow-lg ${plan.bgColor} ${plan.borderColor} border transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl`}
+          >
+            {/* Badge */}
+            <div className="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-white rounded-full p-3 shadow-md">
+              {plan.badge}
+            </div>
+
+            {/* Header */}
+            <div className="text-center mt-8">
+              <h2 className="text-3xl font-extrabold text-gray-900">{plan.name}</h2>
+              <p className={`mt-2 text-lg font-medium ${plan.accentColor}`}>
+                {plan.price === "Free" ? "Free Forever" : `Only ${plan.price}`}
+              </p>
+            </div>
+
+            {/* Features */}
+            <div className="mt-6">
+              <ul className="space-y-3 text-gray-600 text-sm">
+                {plan.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-center">
+                    <svg className={`w-5 h-5 ${plan.accentColor} mr-2`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                    </svg>
+                    {feature}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Action Button */}
+            <div className="mt-8">
+              <button
+                disabled={plan.buttonDisabled}
+                className={`w-full py-3 px-6 rounded-lg font-semibold text-white transition-all duration-200 ${
+                  plan.buttonDisabled
+                    ? "bg-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700"
+                }`}
+              >
+                {plan.buttonText}
+              </button>
+            </div>
+          </div>
+        ))}
       </div>
-
-      {/* Price & Info */}
-      <div className="mb-6">
-        <p className="text-lg text-gray-600">
-          Pay <span className="font-semibold text-black">৳500 / $5</span> to unlock premium access and join the elite.
-        </p>
-        <ul className="list-disc pl-6 mt-4 text-gray-700 text-sm space-y-1">
-          <li>Post more than 5 times</li>
-          <li>Get a verified Gold Badge on your profile</li>
-          <li>Access exclusive content and early features</li>
-          <li>Priority support from the team</li>
-        </ul>
-      </div>
-
-      {/* Fake Card Area */}
-      <div className="mb-6">
-        <label className="block mb-2 text-sm font-medium text-gray-700">Card Details (for display only)</label>
-        <div className="p-4 border border-gray-300 rounded-xl shadow-sm bg-gray-50">
-          <div className="h-6 bg-gray-200 rounded mb-2 w-1/2"></div>
-          <div className="h-6 bg-gray-200 rounded w-1/3"></div>
-        </div>
-      </div>
-
-      {/* Pay Button */}
-      <button
-        disabled
-        className="w-full bg-yellow-500 hover:bg-yellow-600 text-white font-semibold py-3 rounded-xl transition-all shadow-md cursor-not-allowed"
-      >
-        Pay Now (Disabled in Static Mode)
-      </button>
-
-      {/* Footer */}
-      <p className="text-xs text-center text-gray-500 mt-4">
-        Note: Payment is not functional yet. Integration with Stripe coming soon.
-      </p>
     </div>
-  )
-}
+  );
+};
 
-export default MemberShip
+export default MembershipCards;

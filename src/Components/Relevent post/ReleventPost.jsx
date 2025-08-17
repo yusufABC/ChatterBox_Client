@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
-import RecentPost from '../Recent post/RecentPost'
+import RecentPost from '../Popular Post/PopularPost'
 import ReleventPostsList from './ReleventPostsList'
+import Announcements from '../../Pages/All Announcements/Announcements'
 
 const ReleventPost = ({ posts = [] }) => {
   const [defaultPosts, setDefaultPosts] = useState([])
@@ -12,18 +13,18 @@ const ReleventPost = ({ posts = [] }) => {
         .then(data => setDefaultPosts(data))
         .catch(err => console.error('Failed to load posts:', err))
     }
-  }, [posts])
+  }, [])
 
   // 🔒 Deduplicate by _id
   const rawPosts = posts.length > 0 ? posts : defaultPosts
   const postsToRender = Array.from(new Map(rawPosts.map(p => [p._id, p])).values())
 
   return (
-    <div className="my-8 ">
-      <h2 className="text-2xl font-bold mb-2 text-gray-800">
+    <div className="my-10 ">
+      <h2 className="text-4xl text-center font-bold mb-2 text-gray-800">
         Relevant Posts for You
       </h2>
-      <p className="text-sm text-gray-500 mb-5">
+      <p className="text-sm text-center text-gray-500 mb-5">
         {posts.length > 0 ? 'Search results based on your tag' : 'Based on your recent activity'}
       </p>
 
@@ -42,6 +43,8 @@ const ReleventPost = ({ posts = [] }) => {
 
         <div>
           <RecentPost />
+          
+          <Announcements/>
         </div>
       </div>
     </div>

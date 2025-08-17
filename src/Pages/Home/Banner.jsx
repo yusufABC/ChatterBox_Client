@@ -12,8 +12,9 @@ const Banner = ({ onSearch }) => {
   }
 
   return (
-    <div className="relative bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 py-20 px-4 text-center text-white">
-      <div className="max-w-2xl mx-auto">
+<div className="relative bg-gradient-to-b from-black to-white py-20 px-4 text-center text-black">
+
+  <div className="max-w-2xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">Welcome to ChatterBoard</h1>
         <p className="text-lg mb-8">
           Discover posts by topic. Use the search bar below to find discussions by tags.
@@ -39,6 +40,9 @@ const Banner = ({ onSearch }) => {
           </button>
         </form>
       </div>
+
+
+    
     </div>
   )
 }

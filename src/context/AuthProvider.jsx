@@ -56,16 +56,33 @@ const AuthProvider = ({ children }) => {
   }
 
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      console.log(currentUser)
-      setUser(currentUser)
-      setLoader(false)
-    })
-    return () => {
-      unsubscribe()
+ useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+    if (currentUser) {
+      try {
+        // ✅ get user info from backend
+        const res = await fetch(
+          `${import.meta.env.VITE_API_URL}/users/${currentUser.email}`
+        );
+        const dbUser = await res.json();
+
+        // ✅ merge firebase user with backend membership
+        setUser({
+          ...currentUser,
+          membership: dbUser.membership || "free",
+        });
+      } catch (err) {
+        console.error("Error fetching user from backend:", err);
+        setUser(currentUser); // fallback
+      }
+    } else {
+      setUser(null);
     }
-  }, [])
+    setLoader(false);
+  });
+
+  return () => unsubscribe();
+}, []);
 
 
   // useEffect(() => {

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import RecentPost from '../Popular Post/PopularPost'
 import ReleventPostsList from './ReleventPostsList'
 import Announcements from '../../Pages/All Announcements/Announcements'
+import EnjoyAdminFeature from '../Enjoy admin feature/EnjoyAdminFeature'
 
 const ReleventPost = ({ posts = [] }) => {
   const [defaultPosts, setDefaultPosts] = useState([])
@@ -42,9 +43,10 @@ const ReleventPost = ({ posts = [] }) => {
     </div>
 
         <div>
+          <EnjoyAdminFeature/>
           <RecentPost />
           
-          <Announcements/>
+        
         </div>
       </div>
     </div>

@@ -1,6 +1,20 @@
+import useAxiosSecure from "../../../Hooks/useAxiosSecure"
+
 const UserDataRow = ({user,refetch}) => {
-  const {email,role,created_at,last_log_in}=user
-   const handleMakeAdmin=()=>{
+  const {_id,email,role,created_at,last_log_in}=user
+  const axiosSecure=useAxiosSecure()
+   const handleMakeAdmin=async ()=>{
+     try {
+    const res = await axiosSecure.patch(`/users/${_id}`);
+    console.log(res.data); // <-- see if modifiedCount > 0
+    if (res.data.modifiedCount > 0) {
+      alert("User promoted to admin!");
+      refetch();
+    }
+  } catch (err) {
+    console.error(err);
+  }
+
     
    }
   return (

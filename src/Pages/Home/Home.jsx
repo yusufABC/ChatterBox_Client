@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import ReleventPost from '../../Components/Relevent post/ReleventPost'
 import { FaSearch } from 'react-icons/fa'
 import BrowseByTag from '../../Components/Browse by tags/BrowseByTag'
+import Footer from './Footer'
 
 const Home = () => {
   const [searchTerm, setSearchTerm] = useState('')
@@ -61,6 +62,7 @@ const Home = () => {
           <ReleventPost />
         )}
       </div>
+      <Footer/>
     </div>
   )
 }

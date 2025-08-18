@@ -76,7 +76,7 @@ export default function Navbar() {
         <div className="flex items-center gap-4">
           {/* Login button */}
           {!user && (
-            <button onClick={() => navigate("/login")} className="px-4 py-2 text-gray-600 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-400">
+            <button onClick={() => navigate("/login")} className="px-4 py-2 bg-gray-300 rounded-2xl|text-gray-600 dark:text-gray-200 hover:text-gray-700 dark:hover:text-gray-400">
               Join us
             </button>
           )}

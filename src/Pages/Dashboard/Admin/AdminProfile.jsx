@@ -7,7 +7,7 @@ import Swal from 'sweetalert2';
 import UseAuth from '../../../Hooks/UseAuth';
 import useAxiosSecure from '../../../Hooks/useAxiosSecure';
 
-const COLORS = ['#6366F1', '#10B981', '#F59E0B'];
+const COLORS = ['#f52100', '#cccccc', '#F59E0B'];
 
 const AdminProfile = () => {
   const axiosSecure = useAxiosSecure();
@@ -74,15 +74,15 @@ const AdminProfile = () => {
 
           <div className="mt-4 grid grid-cols-3 gap-4">
             <div className="stat p-3 bg-base-100 rounded">
-              <div className="stat-title">Posts</div>
+              <div className="stat-title">Total Posts</div>
               <div className="stat-value text-primary">{stats?.totalPosts}</div>
             </div>
             <div className="stat p-3 bg-base-100 rounded">
-              <div className="stat-title">Comments</div>
-              <div className="stat-value text-secondary">{stats.totalComments}</div>
+              <div className="stat-title">Total Comments</div>
+              <div className="stat-value text-gray-400">{stats.totalComments}</div>
             </div>
             <div className="stat p-3 bg-base-100 rounded">
-              <div className="stat-title">Users</div>
+              <div className="stat-title">All Users</div>
               <div className="stat-value text-accent">{stats.totalUsers}</div>
             </div>
           </div>

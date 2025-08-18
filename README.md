@@ -4,62 +4,119 @@ Live URL
 Chatterbox Live Demo https://chatter-board-7fabb.firebaseapp.com/
 
 
-Purpose
-Chatterbox is a social forum platform designed to foster user engagement through creating, sharing, and interacting with posts. It supports tag-based post searches, user authentication with social login, membership subscriptions for enhanced privileges, and robust admin tools for community moderation. The platform aims to provide a seamless, interactive experience with features like voting, commenting, sharing, and announcement management, built with scalability and modern web technologies in mind.
+A modern social forum platform for creating, sharing, and engaging with posts.
 
-Key Features
-Dynamic Navigation Bar: Displays logo, website name ("Chatterbox"), Home, Membership, Notification icon, and Join Us (login/register) button when not logged in. For logged-in users, shows profile picture with a dropdown (Username, Dashboard, Logout).
-Authentication: Secure login/registration with react-hook-form and JWT, including at least one social login (e.g., Google). New users receive a Bronze badge.
-Home Page:
-Banner with Search: Tag-based search bar with backend implementation; results displayed below with responsive card layouts.
-Tags Section: Lists all tags for post filtering, stored in MongoDB.
-Announcements: Visible only when announcements exist; notification icon shows count.
-Posts: Displays posts (5 per page) with pagination, sorted newest to oldest by default or by popularity (Upvotes - Downvotes). Each post shows author image, title, tags, time, comments count, and vote count.
+🎯 Purpose
 
+ChatterBox is a social forum platform designed to foster engagement by allowing users to create posts, interact via comments and votes, and share content. It features tag-based search, membership subscriptions, and robust admin tools for community moderation. The platform emphasizes scalability, security, and seamless user experience.
 
-Post Details Page (/post/:id): Shows post details, upvote/downvote icons, comment button, and share button (via react-share for platforms like Facebook). Dynamic share URL: /post/:id. Comments section for logged-in users; multiple comments allowed.
-Membership Page (Private Route): Payment page for subscription (unlocks Gold badge and unlimited posts; non-members limited to 5 posts).
-User Dashboard (Private Route):
-My Profile: Displays name, image, email, badges (Bronze/Gold), and 3 recent posts.
-Add Post: Form with fields (Author Image, Name, Email, Post Title, Description, Tag via dropdown, Upvote/Downvote default 0). Non-members exceeding 5 posts see "Become a Member" redirect.
-My Posts: Table of user posts with Title, Votes, Comment Button (links to /comments/:postId), Delete Button.
-Comments Page: Table with commenter email, comment (truncated to 20 chars with "Read More" modal), feedback dropdown (e.g., "Helpful", "Off-Topic", "Spam"), and Report button (activates post-feedback).
+✨ Key Features
+🔑 Authentication & Membership
 
+Secure JWT-based authentication with react-hook-form
 
-Admin Dashboard (Private Route):
-Manage Users: Table with user details, Make Admin button, and server-side username search.
-Make Announcement: Form to create announcements, displayed on Home page.
-Reported Comments/Activities: Table of reported comments with admin actions (delete, warn, ban, dismiss). Pagination (10 per page).
-Admin Profile: Shows admin details, site stats (posts, comments, users) in a pie chart, and a form to add tags.
+Social login support (e.g., Google)
 
+Badges:
 
-Additional Features:
-Backend-driven tag search and pagination across tables.
-Optional: Advanced voting (no simultaneous upvote/downvote), About Me section, post visibility toggle, popular searches in banner.
-JWT for secure authentication; Axios interceptor for API calls.
+Bronze → New user
 
+Gold → Membership (unlimited posts)
 
+🏠 Home Page
 
-NPM Packages Used
+Dynamic Navbar with logo, membership, notifications, login/register or user profile dropdown
+
+Banner with Search: Tag-based backend search, results displayed dynamically
+
+Tags Section: Tag-based filtering from MongoDB
+
+Announcements: Shown when available, with notification count
+
+Posts Section:
+
+5 posts per page with pagination
+
+Sort by newest or popularity (Upvotes - Downvotes)
+
+Post cards with author, tags, votes, comments count
+
+📄 Post Details (/post/:id)
+
+Author details, title, description, tags, timestamp
+
+Upvote/Downvote buttons with live counts
+
+Comment section (multi-comment support)
+
+Social sharing via react-share (Facebook, WhatsApp, etc.)
+
+👤 User Dashboard (Private)
+
+My Profile: User info, badges, 3 recent posts
+
+Add Post: Create posts (limit 5 for non-members; upgrade for unlimited)
+
+My Posts: Manage posts (votes, delete, visibility toggle, comment redirection)
+
+Comments Management: Truncated text with modal, feedback dropdown, report button
+
+🛠️ Admin Dashboard (Private)
+
+Manage Users: Promote to admin, view subscription status, search by username
+
+Announcements: Create/manage announcements
+
+Reported Comments/Activities: Review & act (delete, warn, ban, dismiss) with pagination
+
+Admin Profile: Site stats (posts, comments, users) + pie chart (via Recharts), tag management
+
+🛠️ Tech Stack
 
 Frontend:
-react: Core React library for building UI.
-react-router-dom: For client-side routing.
-react-hook-form: Form handling for login/register.
-react-share: Social media sharing (e.g., Facebook).
-react-select: (Optional) Dropdown for tag selection in Add Post.
-react-awesome-button: (Optional) Stylized buttons.
-recharts: Pie chart for Admin Profile stats.
-axios: API requests with optional interceptor.
-tailwindcss or bootstrap: Styling framework for responsive design.
 
+React, React Router, React Hook Form, React-Share, React-Select, Recharts
+
+Tailwind CSS (UI), Axios (with interceptor)
 
 Backend:
-express: Node.js framework for API.
-mongoose: MongoDB object modeling.
-jsonwebtoken: JWT for authentication.
-cors: Cross-origin resource sharing.
-dotenv: Environment variable management.
-firebase or equivalent: For social login (e.g., Google).
+
+Node.js, Express.js, MongoDB, Mongoose
+
+JWT (jsonwebtoken), CORS, Dotenv
+
+Firebase/alternative (for social login)
+
+# Clone the repo
+git clone https://github.com/your-username/chatterbox.git
+cd chatterbox
+
+# Install dependencies
+npm install
+
+# Setup environment
+PORT=5000
+MONGO_URI=your_mongodb_connection
+JWT_SECRET=your_secret_key
+
+# Run dev server
+npm run dev
+
+📊 Roles & Permissions
+
+| Role   | Permissions                                                |
+| ------ | ---------------------------------------------------------- |
+| User   | Up to 5 posts, comment, vote, share, report                |
+| Member | Unlimited posts, Gold badge, all user features             |
+| Admin  | Manage users, tags, announcements, reports, view analytics |
 
 
+
+
+📌 Highlights
+
+✔️ Secure JWT authentication with role-based access
+✔️ Membership & badge system to encourage engagement
+✔️ Pagination, sorting, and search powered by backend
+✔️ Admin dashboard with analytics & moderation tools
+✔️ Modern responsive UI with Tailwind CSS
